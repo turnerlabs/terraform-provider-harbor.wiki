@@ -3,5 +3,5 @@
 - Data Sources
   - harbor_elb (deprecated)
 - Resources
-  - harbor_shipment
-  - harbor_shipment_env
+  - [harbor_shipment](harbor_shipment)
+  - [harbor_shipment_env](harbor_shipment_env)
