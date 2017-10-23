@@ -3,6 +3,8 @@ harbor_shipment
 
 Provides a Harbor Shipment resource.  This is the parent resource to multiple [harbor_shipment_env](harbor_shipment_env) resources.
 
+This resource can be imported from an existing shipment environment (see section below).  The [harbor-compose CLI tool](https://github.com/turnerlabs/harbor-compose/) can be used to generate a `main.tf` source file.  See the `terraform` and `generate` commands.
+
 
 # Example Usage
 
