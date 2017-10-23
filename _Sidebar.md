@@ -1,7 +1,7 @@
 - Providers
-  - harbor
+  - [harbor](provider)
 - Data Sources
-  - harbor_elb
+  - harbor_elb (deprecated)
 - Resources
   - harbor_shipment
   - harbor_shipment_env
