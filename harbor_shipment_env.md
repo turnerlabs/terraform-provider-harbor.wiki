@@ -18,6 +18,11 @@ resource "harbor_shipment_env" "dev" {
   replicas    = 4
   monitored   = false
 
+  annotations {
+      foobar = "foobar value"
+      gah    = "gah value"
+  }
+
   container {
     name = "mss-project-app"
 
@@ -65,7 +70,7 @@ Ports (`port`) support the following:
 
 - [healthcheck_timeout]() - (Optional)  This value determines the number of seconds after which the platform health check (or liveness probe) times out. Default is 1 second. *Use caution when increasing this value as it could cause increased application downtime in the case of container crashes.
 
-- [healthcheck_interval]() - (Optional)  This value determines how often (in seconds) the platform 
+- [healthcheck_interval]() - (Optional)  This value determines how often (in seconds) the platform
 health check (or liveness probe) is performed. Default is 10 seconds. Value must be > `healthcheck_timeout`. *Use caution when increasing this value as it could cause increased application downtime in the case of container crashes.
 
 - [enable_proxy_protocol]() - (Optional)  Only valid when protocol is tcp.  If true, this port will forward client-information to the container.  Read [AWS docs](http://docs.aws.amazon.com/elasticloadbalancing/latest/classic/enable-proxy-protocol.html) here.  Changes involve downtime.
@@ -81,9 +86,15 @@ health check (or liveness probe) is performed. Default is 10 seconds. Value must
 - [certificate_chain]() - (Optional)  Changes involve downtime.
 
 
+Annotations (`annotations`) are a Harbor feature to support arbitrary key-value pairs. These key-value pairs are stored
+on the Shipment and displayed in the UI.
+
+- [<key>]() - A arbitrary key's value
+
+
 Log Shipping (`log_shipping`) is a Harbor feature that allow your container's stdout to be shipped off to a third-party logging service. `log_shipping` supports the following attributes:
 
-- [provider]() - (Required)  Which provider to use to send logs. Possible values are: logzio, elasticsearch, aws-elasticsearch, sqs, loggly 
+- [provider]() - (Required)  Which provider to use to send logs. Possible values are: logzio, elasticsearch, aws-elasticsearch, sqs, loggly
 
 - [endpoint]() - (Required)  Provider-specific endpoint.
 
