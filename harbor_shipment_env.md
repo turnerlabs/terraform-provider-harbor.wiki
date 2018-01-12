@@ -45,6 +45,8 @@ The following arguments are supported:
 
 - [monitored]() - (Required)  This value determines whether or not automatic monitoring is enabled for this Shipment Environment.
 
+- [loadbalancer]() - (Optional)  This value determines what type of load balancer you want.  Valid items are `default`, `alb`, or `elb`. Defaults to `default`.  Changes involve downtime.
+
 Containers (`container`) support the following:
 
 - [name]() - (Required)  This is the name of the container.  It must be unique to this Shipment Environment and is ideally globally unique to avoid image catalog collisions.
@@ -74,11 +76,11 @@ health check (or liveness probe) is performed. Default is 10 seconds. Value must
 
 - [ssl_arn]() - (Optional)  The ARN of the [AWS certificate](http://docs.aws.amazon.com/acm/latest/userguide/gs-acm-manage.html).  Changes involve downtime.
 
-- [private_key]() - (Optional)  Changes involve downtime.
+- [private_key]() - (Optional)  The private key associated with your certificate.  Changes involve downtime.
 
-- [public_key_certificate]() - (Optional)  Changes involve downtime.
+- [public_key_certificate]() - (Optional)  The public key associatred with your certificate.  Changes involve downtime.
 
-- [certificate_chain]() - (Optional)  Changes involve downtime.
+- [certificate_chain]() - (Optional)  The certificate chain associated with your certificate.  Changes involve downtime.
 
 
 Log Shipping (`log_shipping`) is a Harbor feature that allow your container's stdout to be shipped off to a third-party logging service. `log_shipping` supports the following attributes:
@@ -114,6 +116,8 @@ The following attributes are exported:
 - [lb_dns_name]() - This is the load balancer DNS that corresponds to your Shipment Environment.
 
 - [lb_dns_name]() - This is the hosted zone id of the load balancer that corresponds to your Shipment Environment.
+
+- [build_token]() - This is the token that can be used to automate deployments to your Shipment Environment.
 
 
 # Import
