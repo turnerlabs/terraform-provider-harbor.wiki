@@ -47,6 +47,9 @@ The following arguments are supported:
 
 - [loadbalancer]() - (Optional)  This value determines what type of load balancer you want.  Valid items are `default`, `alb`, or `elb`. Defaults to `default`.  Changes involve downtime.
 
+- [iam_role]() - (Optional) AWS IAM Role ARN to be assumed by the containers for permissions to accessing cloud resources 
+
+
 Containers (`container`) support the following:
 
 - [name]() - (Required)  This is the name of the container.  It must be unique to this Shipment Environment and is ideally globally unique to avoid image catalog collisions.
